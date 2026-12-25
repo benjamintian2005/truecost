@@ -45,9 +45,14 @@ Run lookups in parallel where you can. Use what is available, in this order:
 | Best Buy | `https://www.bestbuy.com/site/searchpage.jsp?st=QUERY` |
 | Target | `https://www.target.com/s?searchTerm=QUERY` |
 | Walmart | `https://www.walmart.com/search?q=QUERY` |
-| eBay | `https://www.ebay.com/sch/i.html?_nkw=QUERY&LH_BIN=1&_sop=15` |
+| eBay, new | `https://www.ebay.com/sch/i.html?_nkw=QUERY&LH_BIN=1&_sop=15&LH_PrefLoc=1&LH_ItemCondition=1000` |
+| eBay, open box and refurbished | the same with `LH_ItemCondition=1500%7C2000%7C2010%7C2020` |
 | Slickdeals | `https://slickdeals.net/search?q=QUERY` |
 | Amazon new and used prices, through a tracker | `https://camelcamelcamel.com/search?sq=QUERY` |
+
+**Always run both eBay searches.** In a 12-product audit, sealed new items from well-rated sellers
+beat Amazon, Walmart, Best Buy and Target on 9. Add `&_udlo=` with about half the usual price to
+hide accessories.
 
 Also check the maker's own store and its refurbished page, warehouse clubs, Woot, Back
 Market, specialist stores, and outlet or open-box sections. For local pickup, suggest
@@ -57,7 +62,8 @@ Amazon may be blocked in Chrome. Don't try to get around that. Use the tracker o
 ShopSavvy, say how fresh the price is, and link it for the person to check.
 
 On each page: load, wait 3 seconds, scroll, wait 2 seconds, read the text. Take a screenshot
-if prices are missing. If a search finds nothing, try fewer words.
+if prices are missing. If a search finds nothing, try fewer words. If a site starts returning
+errors, stop using it and say so. Don't keep retrying.
 
 ## 3. Check every contender
 Open the product page of the best 3 or 4 offers. Confirm each of these:
@@ -67,10 +73,17 @@ Open the product page of the best 3 or 4 offers. Confirm each of these:
   working add-to-cart button. "From $11.99" or a price range often belongs to a sold-out
   color. Select the option, or read which ones are marked out of stock.
 - **Shipping:** write down the fee, or the minimum for free shipping, and the delivery date.
-- **Item:** exact model. Drop accessories, faceplates, empty boxes and wrong regions.
+- **Item:** exact model and generation. An older or cut-down version with nearly the same name is
+  not a match, so compare model years and numbers. Drop accessories, empty boxes and wrong regions.
+- **Full title:** search results cut titles short. Read it on the listing for "display model",
+  "blemish", "pickup only" or "read description".
+- **Price trackers and comparison sites:** treat their price as a lead. Open the store page. The low
+  price may be old, sold out, or for an incomplete or as-is option.
 - **Contents:** add the cost of a missing controller, charger or cable.
 - **Fakes:** for often-faked brands, follow the rules in the playbook. Read recent reviews of
   that seller for words like "fake", "dupe" and "not real".
+- **Returns:** note who pays, or that there are none. For a new item with no returns, also give the
+  best price from a seller that accepts them, and let the person choose.
 - **Condition:** graded Good or better and returnable. On eBay, 98% or more positive from at
   least 100 ratings. Reject "for parts", "read description", "as is" and admitted faults.
 - **Price sanity:** under 60% of the usual price is probably a scam or the wrong item. A price

@@ -21,6 +21,52 @@ and tells you where to buy and what you'll really pay.
 | Negotiation | Works out the most to bid and drafts the offer for you to approve |
 | Real cost | A tested calculator with tax rates for all 50 states and DC |
 
+## Does it work? A 12-product audit
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="benchmark/savings-dark.png">
+  <img alt="Bar chart of savings against the cheapest new price at four big stores. TrueCost was cheaper on 9 of 12 products and tied on 3." src="benchmark/savings-light.png">
+</picture>
+
+Twelve products were drawn at random before any price was looked up. Each was compared with the
+cheapest new price at Amazon, Walmart, Best Buy **or** Target on December 24, 2026.
+
+| All 12 items, delivered with tax | Total | Saved |
+|---|---|---|
+| Best of the four stores | $2,898 | |
+| **TrueCost, brand new** | **$2,571** | **$327 (11%)** |
+| TrueCost, new, only sellers that take returns | $2,738 | $160 (6%) |
+| TrueCost, any good condition | $2,424 | $474 (16%) |
+
+Against Amazon alone, on the 11 items it had new, TrueCost cost 21% less. Much of that gap is two
+items that only third-party sellers had there, at high prices.
+
+**What the numbers don't show**
+- TrueCost also searches those four stores, so the worst it can do is tie.
+- The new-item savings all came from eBay. Five of the nine winning sellers take no returns, and a
+  maker's warranty may not apply.
+- It is one day of prices, on Christmas Eve, for 12 products. Expect different numbers.
+- The search was guided by hand while improving the skill, not run by the finished version.
+- Two Amazon prices, for the Kindle and Hydro Flask, were over a week old.
+
+### Compared with ShopSavvy
+
+This used the first five results on ShopSavvy's free website, with prices seen since November. Its
+apps and connector weren't tested.
+
+| Result | Products |
+|---|---|
+| TrueCost was lower | 6: Kindle, Bose, Sonos, Garmin, Theragun, Instant Pot |
+| ShopSavvy listed a lower price that couldn't be bought as a complete new item | 2: LEGO at $29.99 was "As-is, Incomplete", and the Xbox at $799.99 was sold out |
+| Not clear | 2: Sony at $119 from an unfamiliar store that wasn't checked, and a Keurig that may be a different model |
+| No recent price | 2: Hydro Flask, Samsung T7 |
+
+ShopSavvy answers in seconds, while TrueCost takes much longer because it opens and checks
+listings. Google Shopping and Capital One Shopping weren't tested.
+
+Every price, seller rating and rejected offer is in [`benchmark/data.json`](benchmark/data.json).
+Recalculate the results with `python3 benchmark/summarize.py`.
+
 ## Why the calculator matters
 
 A Carhartt A18 beanie on December 24, 2026, with Texas's average sales tax as the example:
@@ -152,7 +198,7 @@ earn them commission. You can turn any of them off in Claude Code with `/mcp`.
 - Import duty rules change often, so check the total before you pay
 - Some stores may be blocked in Chrome. Amazon was in testing, so its prices come from trackers.
 - Store layouts change, so check the final price before you buy.
-- Tested on two products so far, and not benchmarked against other shopping tools
+- The audit covers 12 products on one day. See [what it doesn't show](#does-it-work-a-12-product-audit).
 
 ## Development
 
