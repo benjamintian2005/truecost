@@ -10,19 +10,31 @@ coupons, and tells you where to buy and what you'll really pay.
 - **No server and nothing to host**
 - **One text file:** [`SKILL.md`](skills/truecost/SKILL.md)
 
-## Why not just search?
+## Real test: PS5 Slim with disc drive
 
-Checking "PlayStation 5 Slim disc console" on December 24, 2026 showed the problem:
+Run on December 24, 2026, during a shortage. Sony's US list price was $649.99.
+Used was allowed if in good condition. Prices are before tax.
 
-| Store | First price shown | The catch |
+**Best price found that could be ordered: $629.99**, a Best Buy open-box unit graded
+Excellent, with all parts included. The first price Best Buy's search showed was $934.00.
+
+| Store | First price shown | What TrueCost found |
 |---|---|---|
-| Best Buy | $934.00 | Small print says "More options from $629.99" |
-| Walmart | $899.00 | "Options from $839.99" |
-| Target | $649.99 | "Check stores", with no add-to-cart button |
-| eBay | $392.00 plus $96.39 delivery | The photo advertises $25-30 faceplates, from a seller with 0% feedback |
+| **Best Buy** | $934.00 | That was a reseller. Best Buy's own new unit was $649.99 but unavailable. **Open-box Excellent was $629.99 and could be added to the cart.** |
+| Target | $649.99 | Out of stock on the product page |
+| Walmart | $899.00 | "Options from $839.99", still well above list price |
+| GameStop | $679.99 | Pre-owned, and unavailable on the product page |
+| PlayStation Direct | $549.00 refurbished, $649.00 new | Both unavailable |
+| eBay | $649.99 used | Console only. The best match with a controller, free returns and a well-rated seller was $684.98 delivered. |
 
-The first price was rarely the whole story. TrueCost tells Claude how to look past it.
-These are search-page prices, not a full TrueCost result, and they will have changed.
+- **Not counted:** cashback. Portals listed 2% for Best Buy, but some exclude consoles.
+- **Not confirmed:** the shipping charge, which wasn't shown before checkout.
+- **Buy or wait:** buy the open-box unit if you want one now. If you can wait, watch for
+  Sony's $549 refurbished model to come back.
+
+This is one product on one day, not proof that TrueCost always wins. Amazon was blocked in
+Chrome, so it wasn't checked directly. The run was guided by hand using version 1.0 of the
+skill, and what it missed became version 1.1.
 
 ## Install
 
@@ -74,7 +86,7 @@ your settings.
 - US stores only
 - Some stores may be blocked in Chrome. Amazon was in testing, so it falls back to web search.
 - Store layouts change, so check the final price before you buy.
-- Not yet benchmarked against other shopping tools
+- Tested in full on one product so far, and not benchmarked against other shopping tools
 
 ## License
 
