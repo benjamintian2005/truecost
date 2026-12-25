@@ -1,6 +1,8 @@
 # Blind test
 
-**Status: rules fixed on December 25, 2026. Not run yet, because eBay was not responding that day.** This checks whether the skill works by itself, with nobody steering.
+**Status: paused after one voided run.** Rules were fixed on December 25, 2026, before the first run. That run
+(food processor, without the skill) doesn't count: the agent could see an old project file describing
+TrueCost, so it wasn't blind, and eBay stopped responding partway through. No scores have been given.
 
 ## Products
 Drawn at random from 20 new products, with `random.seed(20261225)`, before any price was looked up:
