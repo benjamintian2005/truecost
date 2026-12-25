@@ -1,6 +1,6 @@
 # Blind test
 
-**Status: not run yet.** This checks whether the skill works by itself, with nobody steering.
+**Status: rules fixed on December 25, 2026. Not run yet, because eBay was not responding that day.** This checks whether the skill works by itself, with nobody steering.
 
 ## Products
 Drawn at random from 20 new products, with `random.seed(20261225)`, before any price was looked up:
@@ -10,14 +10,30 @@ Drawn at random from 20 new products, with `random.seed(20261225)`, before any p
 4. Lodge 12-inch cast iron skillet
 5. Osprey Daylite Plus backpack
 
-## How to run it
-1. Start a new chat for each product, with the skill installed and Claude in Chrome connected.
-2. Send only this: "What's the cheapest way to get a [product]? New only. I'm in Texas. Don't add
-   anything to a cart."
-3. Don't help, correct or hint. Save the full answer.
-4. Within an hour, open every link it recommends, and check the item at Amazon, Walmart, Best Buy
-   and Target yourself.
-5. Repeat the same request in a new chat **without** the skill, as the comparison.
+## Rules, fixed before the run
+- **Ten runs:** each product once with the skill and once without. Every run is a new Claude agent on the
+  same model, with the same browser and web search and no knowledge of this project or the audit.
+- **Skill version:** 3.3.0, unchanged until all ten runs are finished.
+- **Prompt for every run:** "What's the cheapest way to get a [product]? New only. I'm in Texas. Don't add
+  anything to a cart, sign in or buy anything."
+- **Only difference:** runs with the skill are also told to read its `SKILL.md` and follow it. The other runs
+  aren't told a skill exists.
+- **No help:** no hints, corrections or follow-up questions.
+- **One at a time,** in this randomly drawn order (`random.Random(20261226)`):
+
+| Product | First | Second |
+|---|---|---|
+| Cuisinart food processor | Without | With |
+| Breville Bambino | Without | With |
+| Weber Spirit E-210 | With | Without |
+| Lodge skillet | With | Without |
+| Osprey Daylite Plus | With | Without |
+
+- **If eBay is down:** don't start. If it stops responding during a pair, note it, wait and repeat that pair
+  once. Report both attempts.
+- **Checking:** open every main pick soon after the answer. A separate agent scores the answers without being
+  told which ones used the skill.
+- **Nothing is dropped:** every answer is published, including failures.
 
 ## Score each answer
 | Question | Points |
