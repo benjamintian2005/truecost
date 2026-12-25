@@ -6,6 +6,7 @@ Ask Claude "What's the cheapest way to get a PS5 Slim?" It hunts through US stor
 shelves and overseas marketplaces, looks for coupons and cashback, drafts offers to sellers,
 and tells you where to buy and what you'll really pay.
 
+- **Compares the delivered cost, not the sticker price:** sales tax, shipping, duty, fees and missing parts
 - **No API keys**
 - **Nothing to host**
 - **Never buys anything for you**
@@ -17,7 +18,29 @@ and tells you where to buy and what you'll really pay.
 | Coupons and cashback | Minty, GotCashback, CashbackMonitor, Slickdeals |
 | Discounted gift cards | GotCashback |
 | Imports, with duty and fees added | AliExpress, Mercari Japan through Buyee, others |
-| Negotiation | Drafts offers and scripts for you to approve |
+| Negotiation | Works out the most to bid and drafts the offer for you to approve |
+| Real cost | A tested calculator with tax rates for all 50 states and DC |
+
+## Why the calculator matters
+
+A Carhartt A18 beanie on December 24, 2026, with Texas's average sales tax as the example:
+
+| Offer | Sticker price | Real cost |
+|---|---|---|
+| Carhartt, discontinued color | **$11.99** | Can't be bought: that color is sold out |
+| Walmart, third-party seller | $17.98 | about $27.02, with estimated shipping under the $35 minimum |
+| **Carhartt, most colors** | $19.99 | **$21.63**, with free shipping for a free loyalty account |
+
+The highest sticker price was the cheapest real option. Waiting for the usual $11.99 winter
+sale would bring it to $12.97. Run it yourself, with nothing to install but Python 3.9 or newer:
+
+```bash
+python3 skills/truecost/scripts/cost.py examples/beanie.json
+```
+
+It handles clothing tax exemptions, states that tax shipping, free-shipping minimums,
+multi-packs, import duty, stacked discounts, and how much to bid on a "Best Offer" listing.
+Unconfirmed savings never lower the real cost.
 
 ## Real test: PS5 Slim with disc drive
 
@@ -43,7 +66,7 @@ Excellent, with all parts included. The first price Best Buy's search showed was
 
 This is one product on one day, not proof that TrueCost always wins. Amazon was blocked in
 Chrome, so it wasn't checked directly. The run was guided by hand using version 1.0 of the
-skill, and what it missed became version 1.1. Version 2 has not had a full test yet.
+skill, and what it missed became version 1.1. Later versions have been tested on parts of the process, not on this item.
 
 ## Does importing save money?
 
@@ -83,7 +106,7 @@ connector, and enter any of these:
 
 They are optional. The skill still works without them.
 
-**Other AI assistants:** paste in the contents of `SKILL.md`. Without Claude in Chrome,
+**Other AI assistants:** give it the `skills/truecost` folder, or paste in `SKILL.md`. Without Claude in Chrome,
 the assistant will rely on web search, so prices may be less current.
 
 ## Use
@@ -100,9 +123,9 @@ flowchart LR
     A --> C[Search overseas]
     B --> D[Check seller, stock and condition]
     C --> D
-    D --> E[Stack coupons and cashback]
-    E --> F[Draft offers]
-    F --> G[Three picks, and now or wait]
+    D --> E[Find coupons and cashback]
+    E --> F[Calculate real cost: tax, shipping, duty, fees]
+    F --> G[Three picks, a receipt, and now or wait]
 ```
 
 Savings are labelled **confirmed** or **possible**, because discounts often cancel each
@@ -122,12 +145,23 @@ earn them commission. You can turn any of them off in Claude Code with `/mcp`.
 
 ## Limits
 
+- Tax uses state averages unless you give your exact rate. It's an estimate, not tax advice.
+- Rates and store shipping rules were checked on December 24, 2026, and will go out of date
 - For US buyers only
 - The three shopping servers follow their published setup, but haven't been tested with this skill
 - Import duty rules change often, so check the total before you pay
 - Some stores may be blocked in Chrome. Amazon was in testing, so its prices come from trackers.
 - Store layouts change, so check the final price before you buy.
-- Tested in full on one product so far, and not benchmarked against other shopping tools
+- Tested on two products so far, and not benchmarked against other shopping tools
+
+## Development
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+Tax rates and store shipping rules live in [`data/us.json`](skills/truecost/data/us.json), with
+their sources and the date they were checked. Updates are welcome.
 
 ## License
 

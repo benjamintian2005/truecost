@@ -1,0 +1,14 @@
+{
+  "state": "TX",
+  "category": "clothing",
+  "list_price": 19.99,
+  "wait_for_price": 11.99,
+  "offers": [
+    {"name": "Carhartt.com, most colors", "store": "Carhartt", "price": 19.99, "in_stock": true, "fake_risk": "low",
+     "url": "https://www.carhartt.com/product/A18/iconic-a18-watch-cap-beanie", "cashback": {"percent": 4.04}},
+    {"name": "Walmart, sold by NIBY CORP", "store": "Walmart", "price": 17.98, "in_stock": true, "fake_risk": "medium"},
+    {"name": "Carhartt.com, discontinued color", "store": "Carhartt", "price": 11.99, "in_stock": false},
+    {"name": "Walmart 2-pack, new seller", "store": "Walmart", "marketplace": true, "price": 23.00, "units": 2, "shipping": 0,
+     "in_stock": true, "problem": "Often-faked brand, no reviews on the listing"}
+  ]
+}

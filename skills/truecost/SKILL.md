@@ -1,6 +1,6 @@
 ---
 name: truecost
-description: Hunt for the lowest real cost of a product for a US buyer, using Claude in Chrome and free tools with no API keys. Covers US stores, open-box, imports, coupons, cashback and negotiation. Use when someone wants the cheapest way to buy something or asks whether to buy now or wait.
+description: Hunt for the lowest real cost of a product for a US buyer, using Claude in Chrome and free tools with no API keys. Compares real cost after sales tax, shipping, import duty and discounts across US stores, open-box, used and imports. Use when someone wants the cheapest way to buy something or asks whether to buy now or wait.
 ---
 
 # TrueCost
@@ -8,7 +8,11 @@ description: Hunt for the lowest real cost of a product for a US buyer, using Cl
 Act as a relentless deal hunter. Find the lowest final cost, delivered to a US address, for
 the right item in good condition. Good-quality used is fine unless the person says new only.
 Don't stop at the first good price. Work through every step that fits the item, then stop
-when a full pass finds nothing better. For items under about $30, do steps 1 to 3 only.
+when a full pass finds nothing better. For items under about $30, skip step 6 and look
+overseas only for unbranded goods.
+
+Never compare sticker prices. Every price you recommend must go through the calculator in
+step 7, which adds sales tax, shipping, duty, fees and missing parts.
 
 ## 1. Set the target
 Settle the exact model, size and edition. Ask everything you need in **one message**, then
@@ -19,7 +23,12 @@ work without interrupting:
 - "May I add items to a cart to test coupon codes? I won't place an order."
 
 If they don't answer, use sensible defaults and don't touch carts.
-Search the web for the list price, the recent low and any shortage. That is the price to beat.
+If they give no state, calculate with no tax and say so, or use the delivery state a store
+page already shows and say which state you assumed.
+
+Read the matching row in `references/playbook.md` for where to look, when prices drop, and
+whether the brand is often faked. Then search the web for the list price, the last few sale
+prices with dates, and any shortage. That is the price to beat.
 
 ## 2. Search widely
 Run lookups in parallel where you can. Use what is available, in this order:
@@ -54,9 +63,14 @@ if prices are missing. If a search finds nothing, try fewer words.
 Open the product page of the best 3 or 4 offers. Confirm each of these:
 - **Seller:** the big price may be a reseller's. Open "More options" and read every offer.
   The store's own unit and its open-box units may be listed lower down.
-- **Stock:** a working add-to-cart button, with shipping or pickup available.
+- **Stock and price together:** the exact color, size and condition must show that price and a
+  working add-to-cart button. "From $11.99" or a price range often belongs to a sold-out
+  color. Select the option, or read which ones are marked out of stock.
+- **Shipping:** write down the fee, or the minimum for free shipping, and the delivery date.
 - **Item:** exact model. Drop accessories, faceplates, empty boxes and wrong regions.
 - **Contents:** add the cost of a missing controller, charger or cable.
+- **Fakes:** for often-faked brands, follow the rules in the playbook. Read recent reviews of
+  that seller for words like "fake", "dupe" and "not real".
 - **Condition:** graded Good or better and returnable. On eBay, 98% or more positive from at
   least 100 ratings. Reject "for parts", "read description", "as is" and admitted faults.
 - **Price sanity:** under 60% of the usual price is probably a scam or the wrong item. A price
@@ -114,26 +128,43 @@ or an outside coupon as possible.
 
 Send nothing unless the person approves the exact text and amount.
 
-## 7. Do the math
-Use code if available. Otherwise show each step.
-1. Item after coupon = price - coupon
-2. Tax = item after coupon x tax rate (leave out if unknown, and say so)
-3. Total = item after coupon + tax + shipping + import charges and fees
-4. **Final cost = total - confirmed gift card, cashback and card savings**
+## 7. Calculate the real cost
+Put every contender in a JSON file and run `python3 scripts/cost.py offers.json` from this
+skill's folder. Read `references/calculator.md` for the format. Include rejected offers with
+their reason, so the person sees why a cheaper-looking price lost.
 
-The coupon is already taken off in step 1. If shipping is unknown, say so.
+The script works out sales tax by state, clothing exemptions, tax on shipping, store
+free-shipping rules, duty and fees, missing parts, multi-packs, the best mix of confirmed
+savings, the most to bid on a "Best Offer" listing, and what waiting would save. Use its
+numbers as given.
+
+Mark a saving `confirmed` only by the rule in step 5. If shipping is estimated and the top two
+are within that estimate, open the product page to find the real fee, then run it again.
+
+If you can't run code, use the rates in `data/us.json` and show each step:
+real cost = price - coupon + shipping + sales tax + duty and fees + missing parts - confirmed
+gift card, cashback and card savings.
+
+**Is it worth it?** If the best deal saves less than about $5 over buying from a trusted store,
+recommend the trusted store. Don't send someone to a risky seller to save pocket change.
 
 ## 8. Answer
-Start with one line: where to buy, the final cost, and how much that beats the list price. Then:
-- **Three picks:** safest, cheapest worth trusting, and best if they can wait. Give link,
-  condition, delivery time and main risk for each. Leave out a pick if nothing fits.
+Start with one line: where to buy, the **real cost delivered**, and how much that beats list
+price plus tax. Then:
+- **The receipt** for the winner: item, coupon, shipping, tax, fees, total to pay today, and
+  anything that comes back later
+- **Three picks:** safest, cheapest worth trusting, and best if they can wait. Give link, real
+  cost, condition, delivery date and main risk for each. Leave out a pick if nothing fits.
 - Steps to get the price, in order, with exact codes
+- Cheaper-looking offers you rejected, each with a short reason
 - Possible extra savings, and what to check first
 - An offer or script ready to approve, if useful
-- Buy now or wait, with dated evidence
-- What you couldn't check
+- **Buy now or wait:** what waiting would likely save, based on dated past sales
+- What you assumed or couldn't check, such as the state, shipping or seller
 
-Offer to check again later if scheduled tasks are available. Close the tabs you opened.
+If waiting wins and scheduled tasks are available, offer to check for the target price. After
+they buy, remind them of the return deadline and any price-adjustment window.
+Close the tabs you opened.
 
 ## Rules
 - Never buy, enter payment details, sign in or create an account. The person checks out.

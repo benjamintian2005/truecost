@@ -8,7 +8,7 @@
     {
       "name": "truecost",
       "source": "./",
-      "description": "Deal-hunting agent for US buyers: stores, open-box, imports, coupons, cashback and negotiation. No API keys."
+      "description": "Finds the lowest real cost for US buyers after tax, shipping, duty and discounts. Checks stock, sellers and fakes. No API keys."
     }
   ]
 }
