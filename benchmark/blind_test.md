@@ -37,6 +37,19 @@ Drawn at random from 20 new products, with `random.seed(20261225)`, before any p
   told which ones used the skill.
 - **Nothing is dropped:** every answer is published, including failures.
 
+## Changes made after the voided run, before any counted run
+Published December 25, 2026. The products, prompt, order, skill version and scoring stay the same.
+- **Fresh chats:** each run is its own scheduled chat instead of an agent started from the project chat, so
+  it shouldn't see any project files. Each run reports whether it saw anything about TrueCost. If it did,
+  without being given the skill, it's void.
+- **Getting the skill:** runs with the skill download version 3.3.0 (commit `0ae0216`) and may open only
+  `skills/truecost`.
+- **Spacing:** runs start 45 minutes apart, from 9:00 AM to 3:45 PM Pacific on December 26, 2026.
+- **eBay:** nobody is there to stop a run, so each one reports whether eBay worked. If it failed in either run
+  of a pair, that pair is repeated once and both attempts are reported.
+- **Same extra instructions for every run:** make sensible assumptions, leave out the delivery location, skip
+  security checks, close its tabs, and save the answer as a private page.
+
 ## Score each answer
 | Question | Points |
 |---|---|
