@@ -1,65 +1,694 @@
 {
- "date": "2026-12-24",
+ "date": "Round 1: 2026-12-24, with Kindle, Hydro Flask, K-Mini and Samsung rechecked 2026-12-25. Round 2: 2026-12-25.",
  "tax_state": "TX",
  "method": {
-  "products": "12 drawn at random from a list of 30 (Python random.seed(20261224), random.sample), before any price was looked up. See pick.py.",
+  "products": "A fixed list of 30, written before any price was looked up. Round 1 is 12 drawn at random (pick.py). Round 2 is the other 18, with the rules in round2_rules.md fixed first.",
   "baseline": "Lowest price for a new, matching item seen at Amazon (through CamelCamelCamel), Walmart, Best Buy or Target. Store shipping is counted as free, which favors the stores.",
   "seller_rule": "Marketplace sellers need 98% positive or better from at least 100 ratings. Fixed before looking at sellers.",
-  "verified": "Every eBay pick was opened to check title, condition, price, shipping, returns, seller and a working buy button."
+  "verified": "A marketplace price counts only if its listing was opened and checked. eBay stopped responding late in round 2, so some listings could not be checked and count as ties, and open-box prices were not completed for round 2.",
+  "tie_rule": "A saving under $5 counts as a tie at the store's price, because the skill then recommends the trusted store."
  },
  "products": [
-  {"name": "Kindle Paperwhite 16GB (2026)", "amazon": 169.99, "amazon_note": "Price over 7 days old on the tracker", "walmart": null, "best_buy": 199.99, "target": null,
-   "new": {"store": "Amazon", "price": 169.99, "shipping": 0},
-   "shopsavvy": {"price": 199.99, "seen": "2026-11-08", "status": "ok"},
-   "rejected": ["eBay $145.00: 2024 model, not the current one"]},
-  {"name": "Bose QC Ultra (2nd gen)", "amazon": 339.00, "amazon_note": "Third-party new. Amazon itself was $349", "walmart": 449.00, "walmart_note": "Options from $349, not opened", "best_buy": 349.00, "target": null,
-   "new": {"store": "eBay", "item": "227673310281", "price": 262.50, "shipping": 0, "seller": "99.9% of 3,525", "returns": "none"},
-   "good": {"store": "eBay", "item": "287815420897", "price": 249.99, "shipping": 0, "seller": "99.6% of 204,094", "returns": "30 days, free", "condition": "Refurbished, Very Good, cosmetic stain"},
-   "shopsavvy": {"price": 379.00, "seen": "2026-12-05", "status": "ok"},
-   "rejected": ["eBay $250.00: title says READ DESCRIPTION", "eBay $170.00: first generation, seller with no ratings"]},
-  {"name": "Hydro Flask 32 oz wide mouth", "amazon": 33.75, "amazon_note": "Price over 7 days old on the tracker", "walmart": 29.99, "walmart_shipping": 6.99, "best_buy": 45.95, "target": 29.99, "target_shipping": 5.99,
-   "new": {"store": "Amazon", "price": 33.75, "shipping": 0},
-   "good": {"store": "eBay", "item": "336432327613", "price": 22.49, "shipping": 0, "seller": "99.3% of 28,506", "returns": "30 days, free", "condition": "Listed as new, but a display model"},
-   "shopsavvy": {"price": null, "status": "none", "note": "No price from the last two months in the first five results"},
-   "rejected": ["eBay $19.25: seller at 97.3%", "eBay $24.95: listing page would not load, so not verified"]},
-  {"name": "Sonos Era 100", "amazon": 179.00, "walmart": 179.00, "best_buy": 179.00, "target": null,
-   "new": {"store": "eBay", "item": "860244937807", "price": 164.99, "shipping": 0, "seller": "99.4% of 6,041", "returns": "30 days, free"},
-   "good": {"store": "eBay", "item": "860263042642", "price": 120.00, "shipping": 15.00, "seller": "100% of 15,711", "returns": "30 days, free", "condition": "Open box"},
-   "shopsavvy": {"price": 179.00, "seen": "2026-12-21", "status": "ok"},
-   "rejected": ["eBay $139.99: seller at 0% positive", "Era 100 SL $159.00: different model with no microphone"]},
-  {"name": "Garmin Forerunner 265", "amazon": 295.00, "amazon_note": "Third-party new. Amazon itself was $299.99", "walmart": 299.99, "best_buy": 299.99, "target": null,
-   "new": {"store": "eBay", "item": "880225821327", "price": 259.99, "shipping": 0, "seller": "99.9% of 16,759", "returns": "30 days, free"},
-   "shopsavvy": {"price": 299.99, "seen": "2026-12-24", "status": "ok"},
-   "rejected": ["eBay $249.99: smaller 265S model"]},
-  {"name": "Xbox Series X 1TB (disc)", "amazon": null, "amazon_note": "Standard model not in stock new", "walmart": 847.49, "walmart_note": "Pickup only, from one local store", "best_buy": 1219.00, "target": null,
-   "new": {"store": "Walmart", "price": 847.49, "shipping": 0},
-   "shopsavvy": {"price": 799.99, "seen": "2026-12-24", "status": "unavailable", "note": "Listed as in stock at xbox.com. Sold out on that site."},
-   "rejected": ["Best Buy $799.99: unavailable", "Xbox certified refurbished: sold out"]},
-  {"name": "Keurig K-Mini", "amazon": 63.20, "walmart": 63.20, "best_buy": null, "target": null,
-   "new": {"store": "eBay", "item": "188581802460", "price": 38.99, "shipping": 9.99, "seller": "99.7% of 38,727", "returns": "30 days, buyer pays"},
-   "good": {"store": "eBay", "item": "407440720539", "price": 41.71, "shipping": 0, "seller": "99.5% of 68,631", "returns": "30 days, free", "condition": "Open box"},
-   "shopsavvy": {"price": 49.99, "seen": "2026-12-24", "status": "unclear", "note": "Matches the price of the smaller K-Mini Mate. Model not confirmed."},
-   "rejected": ["K-Mini Mate $49.99: different model"]},
-  {"name": "Samsung T7 1TB SSD", "amazon": 210.00, "amazon_note": "Third-party new. Amazon itself was $211.97", "walmart": 259.99, "best_buy": 229.99, "target": 316.64,
-   "new": {"store": "eBay", "item": "117579670261", "price": 190.00, "shipping": 0, "seller": "99.6% of 3,014", "returns": "none"},
-   "good": {"store": "eBay", "item": "960323092281", "price": 149.99, "shipping": 7.28, "seller": "100% of 770", "returns": "30 days, free", "condition": "Open box"},
-   "shopsavvy": {"price": null, "status": "none", "note": "No price from the last two months for this model in the first five results"}, "rejected": []},
-  {"name": "Sony WH-1000XM5", "amazon": 348.00, "amazon_note": "Third-party new, silver. Amazon itself had none new", "walmart": 298.00, "best_buy": 249.99, "target": null,
-   "new": {"store": "eBay", "item": "287771098752", "price": 149.99, "shipping": 14.99, "seller": "99.1% of 21,303", "returns": "30 days, free"},
-   "good": {"store": "eBay", "item": "267780728627", "price": 139.00, "shipping": 0, "seller": "99.7% of 158,630", "returns": "30 days, free", "condition": "Certified refurbished"},
-   "shopsavvy": {"price": 119.00, "seen": "2026-11-29", "status": "unclear", "note": "From an unfamiliar store that was not checked"},
-   "rejected": ["eBay coupon price $142.49: coupon not tested, so not counted"]},
-  {"name": "LEGO Orchid 10311", "amazon": 49.10, "amazon_note": "Third-party new. Amazon itself had none", "walmart": 39.98, "best_buy": 211.13, "best_buy_note": "Reseller", "target": 39.99,
-   "new": {"store": "eBay", "item": "375980734149", "price": 31.99, "shipping": 0, "seller": "99.7% of 3,744", "returns": "none"},
-   "shopsavvy": {"price": 29.99, "seen": "2026-11-26", "status": "unavailable", "note": "The store sells it at that price as 'As-is, Incomplete'. New was sold out."}, "rejected": []},
-  {"name": "Theragun Mini (3rd gen)", "amazon": 151.99, "walmart": 151.99, "best_buy": 159.99, "target": 159.99,
-   "new": {"store": "eBay", "item": "327517075951", "price": 109.00, "shipping": 0, "seller": "99.8% of 4,693", "returns": "none"},
-   "shopsavvy": {"price": 142.99, "seen": "2026-12-01", "status": "ok"},
-   "rejected": ["eBay open box $105.90: used with no returns"]},
-  {"name": "Instant Pot Duo 6 qt", "amazon": 99.15, "walmart": 174.58, "best_buy": null, "target": null,
-   "new": {"store": "eBay", "item": "267875117273", "price": 92.88, "shipping": 0, "seller": "99.3% of 175", "returns": "none"},
-   "good": {"store": "eBay", "item": "407418022351", "price": 76.40, "shipping": 0, "seller": "99.3% of 992", "returns": "14 days, buyer pays", "condition": "New with a cosmetic blemish"},
-   "shopsavvy": {"price": 132.99, "seen": "2026-12-11", "status": "ok"},
-   "rejected": ["eBay $79.99: local pickup only"]}
+  {
+   "name": "Kindle Paperwhite 16GB (2026)",
+   "amazon": 199.99,
+   "amazon_note": "Rechecked Dec 25. The $169.99 recorded on Dec 24 was a price from Dec 11 that had ended",
+   "walmart": null,
+   "best_buy": 199.99,
+   "target": null,
+   "new": {
+    "store": "Amazon",
+    "price": 199.99,
+    "shipping": 0
+   },
+   "shopsavvy": {
+    "price": 199.99,
+    "seen": "2026-11-08",
+    "status": "ok"
+   },
+   "rejected": [
+    "eBay $145.00: 2024 model, not the current one"
+   ],
+   "round": 1
+  },
+  {
+   "name": "Bose QC Ultra (2nd gen)",
+   "amazon": 339.0,
+   "amazon_note": "Third-party new. Amazon itself was $349",
+   "walmart": 449.0,
+   "walmart_note": "Options from $349, not opened",
+   "best_buy": 349.0,
+   "target": null,
+   "new": {
+    "store": "eBay",
+    "item": "227673310281",
+    "price": 262.5,
+    "shipping": 0,
+    "seller": "99.9% of 3,525",
+    "returns": "none"
+   },
+   "good": {
+    "store": "eBay",
+    "item": "287815420897",
+    "price": 249.99,
+    "shipping": 0,
+    "seller": "99.6% of 204,094",
+    "returns": "30 days, free",
+    "condition": "Refurbished, Very Good, cosmetic stain"
+   },
+   "shopsavvy": {
+    "price": 379.0,
+    "seen": "2026-12-05",
+    "status": "ok"
+   },
+   "rejected": [
+    "eBay $250.00: title says READ DESCRIPTION",
+    "eBay $170.00: first generation, seller with no ratings"
+   ],
+   "round": 1
+  },
+  {
+   "name": "Hydro Flask 32 oz",
+   "amazon": 25.81,
+   "amazon_note": "Trillium color, found on Dec 25. Another color was $33.75",
+   "walmart": 29.99,
+   "walmart_shipping": 6.99,
+   "best_buy": 45.95,
+   "target": 29.99,
+   "target_shipping": 5.99,
+   "new": {
+    "store": "eBay",
+    "item": "358162619930",
+    "price": 24.95,
+    "shipping": 0,
+    "seller": "100% of 18,849",
+    "returns": "30 days, buyer pays"
+   },
+   "shopsavvy": {
+    "price": null,
+    "status": "none",
+    "note": "No price from the last two months in the first five results"
+   },
+   "rejected": [
+    "eBay $19.25: seller at 97.3%",
+    "eBay $22.49: display model"
+   ],
+   "round": 1
+  },
+  {
+   "name": "Sonos Era 100",
+   "amazon": 179.0,
+   "walmart": 179.0,
+   "best_buy": 179.0,
+   "target": null,
+   "new": {
+    "store": "eBay",
+    "item": "860244937807",
+    "price": 164.99,
+    "shipping": 0,
+    "seller": "99.4% of 6,041",
+    "returns": "30 days, free"
+   },
+   "good": {
+    "store": "eBay",
+    "item": "860263042642",
+    "price": 120.0,
+    "shipping": 15.0,
+    "seller": "100% of 15,711",
+    "returns": "30 days, free",
+    "condition": "Open box"
+   },
+   "shopsavvy": {
+    "price": 179.0,
+    "seen": "2026-12-21",
+    "status": "ok"
+   },
+   "rejected": [
+    "eBay $139.99: seller at 0% positive",
+    "Era 100 SL $159.00: different model with no microphone"
+   ],
+   "round": 1
+  },
+  {
+   "name": "Garmin Forerunner 265",
+   "amazon": 295.0,
+   "amazon_note": "Third-party new. Amazon itself was $299.99",
+   "walmart": 299.99,
+   "best_buy": 299.99,
+   "target": null,
+   "new": {
+    "store": "eBay",
+    "item": "880225821327",
+    "price": 259.99,
+    "shipping": 0,
+    "seller": "99.9% of 16,759",
+    "returns": "30 days, free"
+   },
+   "shopsavvy": {
+    "price": 299.99,
+    "seen": "2026-12-24",
+    "status": "ok"
+   },
+   "rejected": [
+    "eBay $249.99: smaller 265S model"
+   ],
+   "round": 1
+  },
+  {
+   "name": "Xbox Series X 1TB (disc)",
+   "amazon": null,
+   "amazon_note": "Standard model not in stock new",
+   "walmart": 847.49,
+   "walmart_note": "Pickup only, from one local store",
+   "best_buy": 1219.0,
+   "target": null,
+   "new": {
+    "store": "Walmart",
+    "price": 847.49,
+    "shipping": 0
+   },
+   "shopsavvy": {
+    "price": 799.99,
+    "seen": "2026-12-24",
+    "status": "unavailable",
+    "note": "Listed as in stock at xbox.com. Sold out on that site."
+   },
+   "rejected": [
+    "Best Buy $799.99: unavailable",
+    "Xbox certified refurbished: sold out"
+   ],
+   "round": 1
+  },
+  {
+   "name": "Keurig K-Mini",
+   "amazon": 63.2,
+   "walmart": 63.2,
+   "best_buy": null,
+   "target": null,
+   "new": {
+    "store": "eBay",
+    "item": "188581802460",
+    "price": 38.99,
+    "shipping": 9.99,
+    "seller": "99.7% of 38,727",
+    "returns": "30 days, buyer pays"
+   },
+   "good": {
+    "store": "eBay",
+    "item": "407440720539",
+    "price": 41.71,
+    "shipping": 0,
+    "seller": "99.5% of 68,631",
+    "returns": "30 days, free",
+    "condition": "Open box"
+   },
+   "shopsavvy": {
+    "price": 49.99,
+    "seen": "2026-12-24",
+    "status": "wrong model",
+    "note": "The page is for the K-Mini Mate, a different model"
+   },
+   "rejected": [
+    "K-Mini Mate $49.99: different model"
+   ],
+   "round": 1
+  },
+  {
+   "name": "Samsung T7 1TB SSD",
+   "amazon": 210.0,
+   "amazon_note": "Third-party new. Amazon itself was $211.97",
+   "walmart": 259.99,
+   "best_buy": 229.99,
+   "target": 316.64,
+   "new": {
+    "store": "eBay",
+    "item": "117579670261",
+    "price": 190.0,
+    "shipping": 0,
+    "seller": "99.6% of 3,014",
+    "returns": "none"
+   },
+   "good": {
+    "store": "eBay",
+    "item": "960323092281",
+    "price": 149.99,
+    "shipping": 7.28,
+    "seller": "100% of 770",
+    "returns": "30 days, free",
+    "condition": "Open box"
+   },
+   "shopsavvy": {
+    "price": null,
+    "status": "none",
+    "note": "No price from the last two months for this model in the first five results"
+   },
+   "rejected": [],
+   "round": 1,
+   "new_returnable": {
+    "store": "eBay",
+    "item": "377754195707",
+    "price": 199.99,
+    "shipping": 0,
+    "seller": "99.4% of 32,434",
+    "returns": "30 days, free"
+   }
+  },
+  {
+   "name": "Sony WH-1000XM5",
+   "amazon": 348.0,
+   "amazon_note": "Third-party new, silver. Amazon itself had none new",
+   "walmart": 298.0,
+   "best_buy": 249.99,
+   "target": null,
+   "new": {
+    "store": "eBay",
+    "item": "287771098752",
+    "price": 149.99,
+    "shipping": 14.99,
+    "seller": "99.1% of 21,303",
+    "returns": "30 days, free"
+   },
+   "good": {
+    "store": "eBay",
+    "item": "267780728627",
+    "price": 139.0,
+    "shipping": 0,
+    "seller": "99.7% of 158,630",
+    "returns": "30 days, free",
+    "condition": "Certified refurbished"
+   },
+   "shopsavvy": {
+    "price": 119.0,
+    "seen": "2026-11-29",
+    "status": "unclear",
+    "note": "From an unfamiliar store that was not checked"
+   },
+   "rejected": [
+    "eBay coupon price $142.49: coupon not tested, so not counted"
+   ],
+   "round": 1
+  },
+  {
+   "name": "LEGO Orchid 10311",
+   "amazon": 49.1,
+   "amazon_note": "Third-party new. Amazon itself had none",
+   "walmart": 39.98,
+   "best_buy": 211.13,
+   "best_buy_note": "Reseller",
+   "target": 39.99,
+   "new": {
+    "store": "eBay",
+    "item": "375980734149",
+    "price": 31.99,
+    "shipping": 0,
+    "seller": "99.7% of 3,744",
+    "returns": "none"
+   },
+   "shopsavvy": {
+    "price": 29.99,
+    "seen": "2026-11-26",
+    "status": "unavailable",
+    "note": "The store sells it at that price as 'As-is, Incomplete'. New was sold out."
+   },
+   "rejected": [],
+   "round": 1
+  },
+  {
+   "name": "Theragun Mini (3rd gen)",
+   "amazon": 151.99,
+   "walmart": 151.99,
+   "best_buy": 159.99,
+   "target": 159.99,
+   "new": {
+    "store": "eBay",
+    "item": "327517075951",
+    "price": 109.0,
+    "shipping": 0,
+    "seller": "99.8% of 4,693",
+    "returns": "none"
+   },
+   "shopsavvy": {
+    "price": 142.99,
+    "seen": "2026-12-01",
+    "status": "ok"
+   },
+   "rejected": [
+    "eBay open box $105.90: used with no returns"
+   ],
+   "round": 1
+  },
+  {
+   "name": "Instant Pot Duo 6 qt",
+   "amazon": 99.15,
+   "walmart": 174.58,
+   "best_buy": null,
+   "target": null,
+   "new": {
+    "store": "eBay",
+    "item": "267875117273",
+    "price": 92.88,
+    "shipping": 0,
+    "seller": "99.3% of 175",
+    "returns": "none"
+   },
+   "good": {
+    "store": "eBay",
+    "item": "407418022351",
+    "price": 76.4,
+    "shipping": 0,
+    "seller": "99.3% of 992",
+    "returns": "14 days, buyer pays",
+    "condition": "New with a cosmetic blemish"
+   },
+   "shopsavvy": {
+    "price": 132.99,
+    "seen": "2026-12-11",
+    "status": "ok"
+   },
+   "rejected": [
+    "eBay $79.99: local pickup only"
+   ],
+   "round": 1
+  },
+  {
+   "name": "AirPods Pro 3",
+   "round": 2,
+   "amazon": 199.0,
+   "walmart": 227.0,
+   "best_buy": null,
+   "target": 199.99,
+   "new": {
+    "store": "Amazon",
+    "price": 199.0,
+    "shipping": 0
+   },
+   "rejected": [
+    "eBay $179.00 from a seller at 99.8% of 441,500: listing could not be opened, so not counted",
+    "eBay $125.00: one listing covering several models"
+   ]
+  },
+  {
+   "name": "Nintendo Switch 2",
+   "round": 2,
+   "amazon": null,
+   "walmart": 496.9,
+   "best_buy": null,
+   "target": 499.99,
+   "amazon_note": "Not found on the tracker",
+   "new": {
+    "store": "eBay",
+    "item": "227672456269",
+    "price": 479.99,
+    "shipping": 0,
+    "seller": "100% of 234",
+    "returns": "none"
+   },
+   "rejected": [
+    "eBay $459.99: no shipping cost shown"
+   ]
+  },
+  {
+   "name": "Ninja Creami NC301",
+   "round": 2,
+   "amazon": 169.95,
+   "walmart": 169.95,
+   "best_buy": 169.99,
+   "target": 169.99,
+   "new": {
+    "store": "eBay",
+    "item": "137995400880",
+    "price": 151.99,
+    "shipping": 0,
+    "seller": "99.8% of 834",
+    "returns": "none"
+   },
+   "rejected": []
+  },
+  {
+   "name": "Logitech MX Master 3S",
+   "round": 2,
+   "amazon": 78.78,
+   "walmart": 78.49,
+   "best_buy": 79.99,
+   "target": 109.28,
+   "amazon_note": "Third-party new. Amazon itself was $79.99",
+   "new": {
+    "store": "eBay",
+    "item": "138026944237",
+    "price": 68.0,
+    "shipping": 0,
+    "seller": "100% of 464",
+    "returns": "none"
+   },
+   "rejected": []
+  },
+  {
+   "name": "DeWalt DCD771C2 drill",
+   "round": 2,
+   "amazon": 99.0,
+   "walmart": 149.99,
+   "best_buy": null,
+   "target": null,
+   "amazon_note": "Last seen by the tracker on Dec 3",
+   "new": {
+    "store": "Amazon",
+    "price": 99.0,
+    "shipping": 0
+   },
+   "rejected": []
+  },
+  {
+   "name": "Stanley Quencher 40 oz",
+   "round": 2,
+   "amazon": 19.99,
+   "walmart": 34.99,
+   "best_buy": 45.99,
+   "target": 22.5,
+   "new": {
+    "store": "Amazon",
+    "price": 19.99,
+    "shipping": 0
+   },
+   "rejected": [
+    "eBay $16.99: saves under $5"
+   ]
+  },
+  {
+   "name": "Dyson V8 vacuum",
+   "round": 2,
+   "amazon": 279.99,
+   "walmart": 299.99,
+   "best_buy": 299.99,
+   "target": 279.99,
+   "new": {
+    "store": "eBay",
+    "item": "267879710173",
+    "price": 239.99,
+    "shipping": 0,
+    "seller": "99.8% of 162,170",
+    "returns": "30 days, free"
+   },
+   "rejected": [
+    "eBay $226.59: does not say returns are free, so not opened"
+   ]
+  },
+  {
+   "name": "JBL Flip 6",
+   "round": 2,
+   "amazon": 84.95,
+   "walmart": 79.95,
+   "best_buy": 84.95,
+   "target": null,
+   "new": {
+    "store": "eBay",
+    "item": "820517175722",
+    "price": 69.99,
+    "shipping": 0,
+    "seller": "99.7% of 14,772",
+    "returns": "30 days, free"
+   },
+   "rejected": []
+  },
+  {
+   "name": "GoPro HERO13 Black",
+   "round": 2,
+   "amazon": 499.0,
+   "walmart": 429.0,
+   "best_buy": 534.95,
+   "target": 429.99,
+   "amazon_note": "Third-party kit",
+   "new": {
+    "store": "eBay",
+    "item": "198609397728",
+    "price": 329.0,
+    "shipping": 0,
+    "seller": "100% of 5,645",
+    "returns": "30 days, free"
+   },
+   "rejected": []
+  },
+  {
+   "name": "KitchenAid Artisan mixer",
+   "round": 2,
+   "amazon": 329.99,
+   "walmart": 329.99,
+   "best_buy": 349.99,
+   "target": 349.99,
+   "new": {
+    "store": "eBay",
+    "item": "168941293575",
+    "price": 299.99,
+    "shipping": 0,
+    "seller": "100% of 565",
+    "returns": "30 days, free"
+   },
+   "rejected": [
+    "eBay $260.00: title never says KitchenAid"
+   ]
+  },
+  {
+   "name": "Apple Watch SE 3 40mm",
+   "round": 2,
+   "amazon": 199.0,
+   "walmart": 199.0,
+   "best_buy": 249.0,
+   "target": 199.99,
+   "new": {
+    "store": "Amazon",
+    "price": 199.0,
+    "shipping": 0
+   },
+   "rejected": [
+    "eBay from $197.92 delivered: saves under $5"
+   ]
+  },
+  {
+   "name": "Meta Quest 3S 128GB",
+   "round": 2,
+   "amazon": null,
+   "walmart": 469.99,
+   "best_buy": null,
+   "target": null,
+   "new": {
+    "store": "eBay",
+    "item": "158026493918",
+    "price": 370.0,
+    "shipping": 0,
+    "seller": "100% of 140",
+    "returns": "none"
+   },
+   "rejected": [
+    "Amazon $358.99 on the tracker: a price from July 2025"
+   ]
+  },
+  {
+   "name": "Anker 737 power bank",
+   "round": 2,
+   "amazon": 109.99,
+   "walmart": 109.99,
+   "best_buy": null,
+   "target": null,
+   "new": {
+    "store": "eBay",
+    "item": "920233700754",
+    "price": 94.99,
+    "shipping": 0,
+    "seller": "99.5% of 3,174",
+    "returns": "none"
+   },
+   "rejected": []
+  },
+  {
+   "name": "Vitamix E310",
+   "round": 2,
+   "amazon": null,
+   "walmart": 299.0,
+   "best_buy": null,
+   "target": null,
+   "amazon_note": "Not found on the tracker",
+   "new": {
+    "store": "eBay",
+    "item": "860248086431",
+    "price": 269.99,
+    "shipping": 0,
+    "seller": "99.8% of 23,233",
+    "returns": "30 days, free"
+   },
+   "rejected": []
+  },
+  {
+   "name": "Ray-Ban Wayfarer RB2140",
+   "round": 2,
+   "amazon": null,
+   "walmart": 165.6,
+   "best_buy": null,
+   "target": null,
+   "amazon_note": "Not found on the tracker",
+   "walmart_note": "Lowest black frame. Size not confirmed",
+   "new": {
+    "store": "Walmart",
+    "price": 165.6,
+    "shipping": 0
+   },
+   "rejected": [
+    "eBay $60 to $65, many listings: about a third of the usual price for an often-faked brand",
+    "eBay $109.89 and $129.50: listings could not be opened, so not counted"
+   ]
+  },
+  {
+   "name": "Levi's 501 jeans 32x32",
+   "round": 2,
+   "amazon": null,
+   "walmart": 47.7,
+   "best_buy": null,
+   "target": null,
+   "amazon_note": "Not found on the tracker",
+   "walmart_note": "Lowest listing. Size not confirmed",
+   "new": {
+    "store": "eBay",
+    "item": "198743351930",
+    "price": 40.0,
+    "shipping": 0,
+    "seller": "99.2% of 437",
+    "returns": "none"
+   },
+   "rejected": [
+    "eBay $42.70: seller has only 65 ratings"
+   ]
+  },
+  {
+   "name": "Roku Streaming Stick 4K",
+   "round": 2,
+   "amazon": 57.99,
+   "walmart": 54.0,
+   "best_buy": 54.99,
+   "target": 54.99,
+   "new": {
+    "store": "eBay",
+    "item": "860251399482",
+    "price": 34.99,
+    "shipping": 0,
+    "seller": "98.6% of 107",
+    "returns": "none"
+   },
+   "rejected": []
+  },
+  {
+   "name": "Shark Navigator NV352",
+   "round": 2,
+   "amazon": 199.99,
+   "walmart": null,
+   "best_buy": null,
+   "target": null,
+   "new": {
+    "store": "Amazon",
+    "price": 199.99,
+    "shipping": 0
+   },
+   "rejected": [
+    "Walmart $118.00: the NV380, a similar model",
+    "eBay $121.95: $119.07 shipping"
+   ]
+  }
  ]
 }

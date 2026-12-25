@@ -21,44 +21,55 @@ and tells you where to buy and what you'll really pay.
 | Negotiation | Works out the most to bid and drafts the offer for you to approve |
 | Real cost | A tested calculator with tax rates for all 50 states and DC |
 
-## Does it work? A 12-product audit
+## Does it work? A 30-product audit
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="benchmark/savings-dark.png">
-  <img alt="Bar chart of savings against the cheapest new price at four big stores. TrueCost was cheaper on 9 of 12 products and tied on 3." src="benchmark/savings-light.png">
+  <img alt="Bar chart of savings by product. TrueCost was cheaper than the best of four big stores on 21 of 30 products and tied on 9. All 30 together cost $6,200 instead of $6,955, or 11% less." src="benchmark/savings-light.png">
 </picture>
 
-Twelve products were drawn at random before any price was looked up. Each was compared with the
-cheapest new price at Amazon, Walmart, Best Buy **or** Target on December 24, 2026.
+The list of 30 products was written before any price was looked up. Each was compared with the
+cheapest new price at Amazon, Walmart, Best Buy **or** Target on December 24 and 25, 2026.
 
-| All 12 items, delivered with tax | Total | Saved |
-|---|---|---|
-| Best of the four stores | $2,898 | |
-| **TrueCost, brand new** | **$2,571** | **$327 (11%)** |
-| TrueCost, new, only sellers that take returns | $2,738 | $160 (6%) |
-| TrueCost, any good condition | $2,424 | $474 (16%) |
+| New items, delivered with tax | Cheaper on | Total cost | Saved |
+|---|---|---|---|
+| **All 30** | **21, tied on 9** | **$6,955 to $6,200** | **$755 (11%)** |
+| Round 1: 12 drawn at random, used to improve the skill | 9 of 12 | $2,922 to $2,595 | $327 (11%) |
+| Round 2: the other 18, with rules fixed first | 12 of 18 | $4,033 to $3,605 | $429 (11%) |
+| All 30, only sellers that take returns | 10 of 30 | $6,955 to $6,558 | $397 (6%) |
 
-Against Amazon alone, on the 11 items it had new, TrueCost cost 21% less. Much of that gap is two
-items that only third-party sellers had there, at high prices.
+Against Amazon alone, on the 24 items it had new, TrueCost was cheaper on 17 and cost 17% less.
 
 **What the numbers don't show**
 - TrueCost also searches those four stores, so the worst it can do is tie.
-- The new-item savings all came from eBay. Five of the nine winning sellers take no returns, and a
+- The savings all came from eBay. In 12 of the 21 wins, the cheapest seller takes no returns, and a
   maker's warranty may not apply.
-- It is one day of prices, on Christmas Eve, for 12 products. Expect different numbers.
-- The search was guided by hand while improving the skill, not run by the finished version.
-- Two Amazon prices, for the Kindle and Hydro Flask, were over a week old.
+- Every counted eBay listing was opened and checked, but a listing can't prove an item is genuine.
+- It is two days of prices at Christmas. Expect different numbers.
+- The search was guided by hand, not run by the skill on its own.
+- Amazon prices came from a tracker and can be days old. It had no price for 6 items.
+- eBay stopped responding near the end, so some cheaper listings, such as AirPods Pro 3 at $179,
+  weren't checked and count as ties.
+
+### What it refused
+
+The cheapest listing is often the wrong one. TrueCost turned down:
+- Ray-Ban Wayfarers at $60 to $65, about a third of the usual price for an often-faked brand
+- A $260 "Artisan Series" mixer whose title never says KitchenAid
+- A $22.49 Hydro Flask that was a display model
+- Cheaper Kindles, headphones, vacuums and watches that were older or smaller models
 
 ### Compared with ShopSavvy
 
-This used the first five results on ShopSavvy's free website, with prices seen since November. Its
-apps and connector weren't tested.
+Round 1 also used the first five results on ShopSavvy's free website, with prices seen since
+November. Its apps and connector weren't tested.
 
 | Result | Products |
 |---|---|
-| TrueCost was lower | 6: Kindle, Bose, Sonos, Garmin, Theragun, Instant Pot |
-| ShopSavvy listed a lower price that couldn't be bought as a complete new item | 2: LEGO at $29.99 was "As-is, Incomplete", and the Xbox at $799.99 was sold out |
-| Not clear | 2: Sony at $119 from an unfamiliar store that wasn't checked, and a Keurig that may be a different model |
+| TrueCost was lower | 5: Bose, Sonos, Garmin, Theragun, Instant Pot |
+| Same price | 1: Kindle |
+| ShopSavvy's lower price wasn't for a new, matching item you could buy | 3: LEGO at $29.99 was "As-is, Incomplete", the Xbox at $799.99 was sold out, and the Keurig was a different model |
+| Not clear | 1: Sony at $119 from an unfamiliar store that wasn't checked |
 | No recent price | 2: Hydro Flask, Samsung T7 |
 
 ShopSavvy answers in seconds, while TrueCost takes much longer because it opens and checks
@@ -198,7 +209,7 @@ earn them commission. You can turn any of them off in Claude Code with `/mcp`.
 - Import duty rules change often, so check the total before you pay
 - Some stores may be blocked in Chrome. Amazon was in testing, so its prices come from trackers.
 - Store layouts change, so check the final price before you buy.
-- The audit covers 12 products on one day. See [what it doesn't show](#does-it-work-a-12-product-audit).
+- The audit covers 30 products over two days. See [what it doesn't show](#does-it-work-a-30-product-audit).
 
 ## Development
 

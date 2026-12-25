@@ -50,8 +50,8 @@ Run lookups in parallel where you can. Use what is available, in this order:
 | Slickdeals | `https://slickdeals.net/search?q=QUERY` |
 | Amazon new and used prices, through a tracker | `https://camelcamelcamel.com/search?sq=QUERY` |
 
-**Always run both eBay searches.** In a 12-product audit, sealed new items from well-rated sellers
-beat Amazon, Walmart, Best Buy and Target on 9. Add `&_udlo=` with about half the usual price to
+**Always run both eBay searches.** In a 30-product audit, sealed new items from well-rated sellers
+beat Amazon, Walmart, Best Buy and Target on 21. Add `&_udlo=` with about half the usual price to
 hide accessories.
 
 Also check the maker's own store and its refurbished page, warehouse clubs, Woot, Back
@@ -78,7 +78,9 @@ Open the product page of the best 3 or 4 offers. Confirm each of these:
 - **Full title:** search results cut titles short. Read it on the listing for "display model",
   "blemish", "pickup only" or "read description".
 - **Price trackers and comparison sites:** treat their price as a lead. Open the store page. The low
-  price may be old, sold out, or for an incomplete or as-is option.
+  price may be sold out, or for an incomplete or as-is option. Read the date beside it: if it is
+  over 3 days old, find a newer price or say it may have ended.
+- **Other colors:** check every color. One is often much cheaper.
 - **Contents:** add the cost of a missing controller, charger or cable.
 - **Fakes:** for often-faked brands, follow the rules in the playbook. Read recent reviews of
   that seller for words like "fake", "dupe" and "not real".
