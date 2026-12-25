@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "shopsavvy": { "type": "http", "url": "https://api.shopsavvy.com/mcp" },
+    "gotcashback": { "type": "http", "url": "https://mcp.gotcashback.com" },
+    "minty": { "type": "http", "url": "https://mcp.minty.com/mcp" }
+  }
+}

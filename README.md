@@ -2,13 +2,22 @@
 
 **A Claude skill that finds the lowest *real* cost of a product, not the lowest sticker price.**
 
-Ask Claude "What's the cheapest way to get a PS5 Slim?" It checks US stores in your own
-Chrome browser, weeds out wrong items and overpriced resellers, looks for cashback and
-coupons, and tells you where to buy and what you'll really pay.
+Ask Claude "What's the cheapest way to get a PS5 Slim?" It hunts through US stores, open-box
+shelves and overseas marketplaces, looks for coupons and cashback, drafts offers to sellers,
+and tells you where to buy and what you'll really pay.
 
 - **No API keys**
-- **No server and nothing to host**
-- **One text file:** [`SKILL.md`](skills/truecost/SKILL.md)
+- **Nothing to host**
+- **Never buys anything for you**
+
+| It looks at | How |
+|---|---|
+| Live store prices, open-box and used | Claude in Chrome |
+| Amazon prices and price history | CamelCamelCamel and ShopSavvy |
+| Coupons and cashback | Minty, GotCashback, CashbackMonitor, Slickdeals |
+| Discounted gift cards | GotCashback |
+| Imports, with duty and fees added | AliExpress, Mercari Japan through Buyee, others |
+| Negotiation | Drafts offers and scripts for you to approve |
 
 ## Real test: PS5 Slim with disc drive
 
@@ -34,7 +43,21 @@ Excellent, with all parts included. The first price Best Buy's search showed was
 
 This is one product on one day, not proof that TrueCost always wins. Amazon was blocked in
 Chrome, so it wasn't checked directly. The run was guided by hand using version 1.0 of the
-skill, and what it missed became version 1.1.
+skill, and what it missed became version 1.1. Version 2 has not had a full test yet.
+
+## Does importing save money?
+
+Sometimes. A spot check of the 8BitDo Ultimate 2 Wireless controller on December 24, 2026:
+
+| Where | Price |
+|---|---|
+| Amazon, used | from $43.07 |
+| Amazon, new | $59.99 |
+| Mercari Japan through Buyee, new | about $52, before proxy fee, shipping and duty |
+| AliExpress | $67.22 from a reseller. The official store showed $561.38, probably a placeholder. |
+
+Used from a US seller won. That's why TrueCost adds import costs before recommending
+anything, and looks overseas mainly for unbranded goods and Japan-only items.
 
 ## Install
 
@@ -47,10 +70,18 @@ You need Claude and the [Claude in Chrome](https://claude.ai/chrome) extension.
 /plugin install truecost@truecost
 ```
 
-Start it with `claude --chrome` so it can use your browser.
+Start it with `claude --chrome` so it can use your browser. The plugin also connects three
+free shopping servers: ShopSavvy, GotCashback and Minty. See [Privacy](#privacy).
 
 **Claude app:** zip the `skills/truecost` folder and upload it as a skill, if your plan
-and organization allow it.
+and organization allow it. To add the shopping servers, go to Settings, Connectors, Add custom
+connector, and enter any of these:
+
+- `https://api.shopsavvy.com/mcp`
+- `https://mcp.gotcashback.com`
+- `https://mcp.minty.com/mcp`
+
+They are optional. The skill still works without them.
 
 **Other AI assistants:** paste in the contents of `SKILL.md`. Without Claude in Chrome,
 the assistant will rely on web search, so prices may be less current.
@@ -65,11 +96,13 @@ the assistant will rely on web search, so prices may be less current.
 
 ```mermaid
 flowchart LR
-    A[Pin down the exact item] --> B[Check stores in Chrome]
-    B --> C[Remove wrong items and bad sellers]
-    C --> D[Find cashback, coupons, gift cards]
-    D --> E[Calculate final cost]
-    E --> F[Where to buy, and now or wait]
+    A[Set the target price] --> B[Search US stores]
+    A --> C[Search overseas]
+    B --> D[Check seller, stock and condition]
+    C --> D
+    D --> E[Stack coupons and cashback]
+    E --> F[Draft offers]
+    F --> G[Three picks, and now or wait]
 ```
 
 Savings are labelled **confirmed** or **possible**, because discounts often cancel each
@@ -77,14 +110,22 @@ other. Only confirmed savings count toward the final cost.
 
 ## Safety
 
-TrueCost is instructed only to look. It doesn't add to cart, buy, sign in or ask for card
-numbers. It skips robot checks. Chrome asks before Claude uses a new site, depending on
-your settings.
+TrueCost is instructed never to buy, sign in or enter payment details. It asks before adding
+to a cart to test coupon codes, and before sending an offer. It skips security checks, and it
+won't use counterfeits, fake eligibility or other dishonest tricks.
+
+## Privacy
+
+The three shopping servers are run by other companies, not by this project. When they are
+connected, product and store names from your request may be sent to them, and their links may
+earn them commission. You can turn any of them off in Claude Code with `/mcp`.
 
 ## Limits
 
-- US stores only
-- Some stores may be blocked in Chrome. Amazon was in testing, so it falls back to web search.
+- For US buyers only
+- The three shopping servers follow their published setup, but haven't been tested with this skill
+- Import duty rules change often, so check the total before you pay
+- Some stores may be blocked in Chrome. Amazon was in testing, so its prices come from trackers.
 - Store layouts change, so check the final price before you buy.
 - Tested in full on one product so far, and not benchmarked against other shopping tools
 
