@@ -1,0 +1,12 @@
+{
+  "name": "truecost",
+  "description": "Shopping skill that finds the lowest real cost, not the lowest sticker price",
+  "owner": { "name": "benjamintian2005" },
+  "plugins": [
+    {
+      "name": "truecost",
+      "source": "./",
+      "description": "Finds the lowest real cost of a product at US stores using Claude in Chrome. No API keys."
+    }
+  ]
+}
