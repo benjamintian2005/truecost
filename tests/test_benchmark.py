@@ -17,6 +17,12 @@ class PublishedAuditNumbers(unittest.TestCase):
             self.assertEqual(sum(r["new"] < r["big"] for r in rows if r["round"] == number), wins)
         self.assertEqual(sum(r["returnable"] < r["big"] for r in rows), 10)
 
+    def test_stress_numbers(self):
+        import stress
+        results = [(w, round(s)) for w, s in (stress.strict(1000, False), stress.strict(100, True), stress.strict(1000, True))]
+        self.assertEqual(results, [(13, 530), (10, 397), (9, 365)])
+        self.assertEqual(stress.calculator_changed_winner(), [])
+
     def test_marketplace_sellers_meet_the_rule(self):
         data, _ = summarize.load()
         for p in data["products"]:

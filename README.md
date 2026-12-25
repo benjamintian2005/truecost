@@ -1,12 +1,13 @@
 # TrueCost
 
-**A Claude skill that finds the lowest *real* cost of a product, not the lowest sticker price.**
+**A Claude skill that searches big stores and eBay, checks the listings, and finds the lowest price worth trusting.**
 
 Ask Claude "What's the cheapest way to get a PS5 Slim?" It hunts through US stores, open-box
 shelves and overseas marketplaces, looks for coupons and cashback, drafts offers to sellers,
 and tells you where to buy and what you'll really pay.
 
-- **Compares the delivered cost, not the sticker price:** sales tax, shipping, duty, fees and missing parts
+- **Checks before it recommends:** right model, in stock, seller rating, returns and signs of a fake
+- **Compares the delivered cost:** sales tax, shipping, duty, fees and missing parts
 - **No API keys**
 - **Nothing to host**
 - **Never buys anything for you**
@@ -40,20 +41,45 @@ cheapest new price at Amazon, Walmart, Best Buy **or** Target on December 24 and
 
 Against Amazon alone, on the 24 items it had new, TrueCost was cheaper on 17 and cost 17% less.
 
-**What the numbers don't show**
-- TrueCost also searches those four stores, so the worst it can do is tie.
-- The savings all came from eBay. In 12 of the 21 wins, the cheapest seller takes no returns, and a
-  maker's warranty may not apply.
-- Every counted eBay listing was opened and checked, but a listing can't prove an item is genuine.
-- It is two days of prices at Christmas. Expect different numbers.
-- The search was guided by hand, not run by the skill on its own.
+### How much should you trust this?
+
+**The prices were live when checked, but the savings depend on eBay and on how much seller risk you
+accept.** These checks tried to break the result:
+
+| Check | Result |
+|---|---|
+| Only sellers with 1,000 or more ratings | Cheaper on 13 of 30, saves 8% |
+| Only sellers that take returns | Cheaper on 10 of 30, saves 6% |
+| Both | Cheaper on 9 of 30, saves 5% |
+| Without eBay | **Cheaper on 0 of 30** |
+| Different mix of products (resampled 10,000 times) | Overall saving between 6% and 16% |
+| Did adding tax and shipping change which vetted offer won? | **No, not once in 30** |
+| Calculator against a separately written version | 20,000 random orders, no differences |
+| Tax rates against the Tax Foundation's table | All 51 match |
+| Winning listings opened again on December 25 | 3 of 3 still live at the same price. eBay then stopped responding, so the other 18 weren't rechecked. |
+
+The value is in searching eBay and rejecting bad listings. The calculator is accurate, but it
+matters mostly for cheap items, imports and discounts, as in the beanie example below.
+
+**Not proven yet**
+- **That the skill does this on its own.** The author's assistant guided these searches and also
+  wrote the skill. The [blind test](benchmark/blind_test.md) is ready but hasn't been run.
+- **That the items are genuine.** Nothing was bought. In 12 of the 21 wins the cheapest seller
+  takes no returns, and a maker's warranty may not apply.
+- **Coupons, cashback, imports and the three shopping servers.** None were used in this audit.
+
+**Also keep in mind**
+- TrueCost searches the same four stores, so the worst it can do is tie.
+- Since version 3.3, the skill leads with the safer offer when a riskier seller saves too little. That
+  would turn 5 of the 21 wins into alternatives: Switch 2, Instant Pot, LEGO, Levi's and KitchenAid.
+- It covers two days of prices at Christmas.
 - Amazon prices came from a tracker and can be days old. It had no price for 6 items.
-- eBay stopped responding near the end, so some cheaper listings, such as AirPods Pro 3 at $179,
-  weren't checked and count as ties.
+- Some cheaper listings, such as AirPods Pro 3 at $179, couldn't be checked and count as ties.
 
 ### What it refused
 
-The cheapest listing is often the wrong one. TrueCost turned down:
+On 12 of the 30 products, a cheaper-looking offer failed a check: wrong model, poor or unknown
+seller, out of stock, an old price or signs of a fake. For example:
 - Ray-Ban Wayfarers at $60 to $65, about a third of the usual price for an often-faked brand
 - A $260 "Artisan Series" mixer whose title never says KitchenAid
 - A $22.49 Hydro Flask that was a display model
@@ -76,9 +102,9 @@ ShopSavvy answers in seconds, while TrueCost takes much longer because it opens 
 listings. Google Shopping and Capital One Shopping weren't tested.
 
 Every price, seller rating and rejected offer is in [`benchmark/data.json`](benchmark/data.json).
-Recalculate the results with `python3 benchmark/summarize.py`.
+Recalculate with `python3 benchmark/summarize.py` and `python3 benchmark/stress.py`.
 
-## Why the calculator matters
+## When the calculator matters
 
 A Carhartt A18 beanie on December 24, 2026, with Texas's average sales tax as the example:
 
@@ -209,7 +235,8 @@ earn them commission. You can turn any of them off in Claude Code with `/mcp`.
 - Import duty rules change often, so check the total before you pay
 - Some stores may be blocked in Chrome. Amazon was in testing, so its prices come from trackers.
 - Store layouts change, so check the final price before you buy.
-- The audit covers 30 products over two days. See [what it doesn't show](#does-it-work-a-30-product-audit).
+- The audit has real gaps. See [how much to trust it](#how-much-should-you-trust-this).
+- Without eBay, it found nothing cheaper than the big stores. eBay may stop responding after many pages.
 
 ## Development
 

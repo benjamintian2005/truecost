@@ -63,7 +63,8 @@ ShopSavvy, say how fresh the price is, and link it for the person to check.
 
 On each page: load, wait 3 seconds, scroll, wait 2 seconds, read the text. Take a screenshot
 if prices are missing. If a search finds nothing, try fewer words. If a site starts returning
-errors, stop using it and say so. Don't keep retrying.
+errors, stop using it and say so. Don't keep retrying. eBay slows down after many pages, so open
+only the best 3 or 4 listings, a few seconds apart. If you lose eBay, say the search is incomplete.
 
 ## 3. Check every contender
 Open the product page of the best 3 or 4 offers. Confirm each of these:
@@ -162,6 +163,8 @@ gift card, cashback and card savings.
 
 **Is it worth it?** If the best deal saves less than about $5 over buying from a trusted store,
 recommend the trusted store. Don't send someone to a risky seller to save pocket change.
+If the seller takes no returns or has under 1,000 ratings, recommend it first only if it saves at
+least 10% and $10. Otherwise lead with the safer offer and list it as an alternative.
 
 ## 8. Answer
 Start with one line: where to buy, the **real cost delivered**, and how much that beats list
